@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Document PiP",
+  "version": "1.0.0",
+  "description": "Lightweight Document Picture-in-Picture for YouTube with live caption mirroring.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pip.css"],
+      "matches": ["*://www.youtube.com/*"]
+    }
+  ]
+}
